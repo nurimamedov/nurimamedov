@@ -11,6 +11,16 @@ DevOps and test automation engineer in Belgrade. I build the pipelines and test 
 - [Jenkins Run Diagnose](https://github.com/nurimamedov/jenkins-run-diagnose): compare a failed run with the last green one. It shows which stage failed, what took longer and which warnings are new. Runs offline on JSON snapshots.
 - [Kotlin API Tests](https://github.com/nurimamedov/kotlin-api-tests): follow one order from HTTP 201 to the PostgreSQL row and the matching RabbitMQ event. The integration test checks the routing key and verifies that an unrelated queue gets nothing.
 
+## Tools from my CI work
+
+The code below ran in production CI. Product, host and repository names are replaced with neutral ones; the logic and tests are unchanged.
+
+- [jx](https://github.com/nurimamedov/jenkins-control): a Jenkins control plane for AI agents and scripts. Every command returns one JSON envelope with explicit evidence limits; failed builds are diagnosed by stage and compared with the last green one; writes are planned, approved and journaled so a lost response never triggers a second build. 612 tests.
+- [Jenkins shared library](https://github.com/nurimamedov/jenkins-shared-library): locks without the Lockable Resources plugin, merge request failure reports with inline comments, flaky-test detection, build reuse across stands, notifications. 195 Spock tests and notes on Groovy that breaks under Jenkins CPS.
+- [Allure TestOps MCP server](https://github.com/nurimamedov/allure-testops-mcp) (fork): Allure 4.22 routes, AQL normalization, launch triage by root cause, launch comparison and audited writes.
+- [jkit](https://github.com/nurimamedov/jkit) (fork): the Go Jenkins client behind jx, with stricter credential handling, bounded reads and verified job creation.
+- [allure-task](https://github.com/nurimamedov/allure-task): an agent skill that traces every expected result of an Allure case to an assertion and checks that a test run belongs to the current source.
+
 ## Where these ideas came from
 
 - **Test environments: about 40 min to about 8.** I ran independent install steps in parallel, pulled images during VM provisioning and prepared PostgreSQL data in advance. In one run, Jenkins finished nearly seven minutes before the environment was usable. I added readiness checks after the data import.
